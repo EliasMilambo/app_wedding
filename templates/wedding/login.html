@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Connexion Organisateur - Mariage Tony & Gloria</title>
+
+    <!-- Tailwind CSS pour un rendu instantané et moderne -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Polices de luxe du projet -->
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <style>
+        .font-serif-wedding { font-family: 'Playfair Display', serif; }
+        .font-sans-wedding { font-family: 'Montserrat', sans-serif; }
+        body {
+            background-color: #FBFBFA; /* Fond blanc cassé/crème de ta maquette */
+        }
+    </style>
+</head>
+<body class="font-sans-wedding min-h-screen flex items-center justify-center p-4">
+
+    <!-- CONTENEUR GLOBAL CHIC -->
+    <div class="w-full max-w-sm bg-white p-8 rounded-3xl border border-gray-100 shadow-2xl space-y-6 relative overflow-hidden">
+
+        <!-- Filigrane décoratif botanique discret en arrière-plan -->
+        <div class="absolute inset-0 opacity-5 pointer-events-none bg-[radial-gradient(#1A3323_1px,transparent_1px)] [background-size:12px_12px]"></div>
+
+        <!-- En-tête de la carte de connexion -->
+        <div class="text-center space-y-1 relative z-10">
+            <span class="text-[9px] uppercase tracking-[0.3em] text-[#D4AF37] font-bold block">Espace Sécurisé</span>
+            <h2 class="font-serif-wedding text-3xl text-[#1A3323] font-bold">Dashboard Admin</h2>
+            <div class="w-12 h-[1.5px] bg-gray-200 mx-auto my-2"></div>
+            <p class="text-xs text-gray-500 font-medium">Connectez-vous pour piloter l'événement</p>
+        </div>
+
+        <!-- GESTION ÉLÉGANTE DES ERREURS DE CONNEXION DJANGO -->
+        {% if messages %}
+            <div class="space-y-2 relative z-10">
+                {% for message in messages %}
+                    <div class="w-full bg-red-50 border-l-4 border-red-500 rounded-xl p-3 flex items-center space-x-2.5">
+                        <!-- Icône Alerte Rouge -->
+                        <svg class="w-4 h-4 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+                        </svg>
+                        <p class="text-[11px] text-red-700 font-bold leading-tight">
+                            {{ message }}
+                        </p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- FORMULAIRE DE CONNEXION DJANGO NATIVE -->
+        <form method="POST" action="" class="space-y-5 text-left relative z-10">
+            {% csrf_token %}
+
+            <!-- Champ : Identifiant (Username) -->
+            <div class="space-y-1.5">
+                <label for="username" class="text-[11px] uppercase tracking-wider text-[#1A3323] font-bold block">
+                    Identifiant
+                </label>
+                <input type="text" name="username" id="username" required
+                       placeholder="Entrez votre identifiant"
+                       class="w-full px-4 py-3.5 rounded-xl bg-[#FBFBFA] border border-gray-200 text-sm text-[#1A3323] font-medium placeholder-gray-400 focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] transition-all">
+            </div>
+
+            <!-- Champ : Mot de passe (Password) -->
+            <div class="space-y-1.5">
+                <div class="flex justify-between items-center">
+                    <label for="password" class="text-[11px] uppercase tracking-wider text-[#1A3323] font-bold block">
+                        Mot de passe
+                    </label>
+                </div>
+                <input type="password" name="password" id="password" required
+                       placeholder="Entrez votre mot de passe"
+                       class="w-full px-4 py-3.5 rounded-xl bg-[#FBFBFA] border border-gray-200 text-sm text-[#1A3323] font-medium placeholder-gray-400 focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] transition-all">
+            </div>
+
+            <!-- Bouton de Soumission Or Brillant -->
+            <div class="pt-2">
+                <button type="submit"
+                        class="w-full py-4 rounded-full bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#AA771C] text-black text-xs uppercase tracking-[0.2em] font-extrabold shadow-xl active:scale-95 transition-transform duration-100 cursor-pointer text-center block">
+                    Se connecter
+                </button>
+            </div>
+        </form>
+
+        <!-- Lien de retour discret vers l'invitation principale -->
+        <div class="text-center pt-2 relative z-10">
+            <a href="{% url 'wedding:welcome' %}" class="text-[10px] uppercase tracking-wider text-gray-400 font-bold hover:text-[#1A3323] transition-colors">
+                ← Retour à l'invitation
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

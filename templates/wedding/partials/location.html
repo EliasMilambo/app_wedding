@@ -1,0 +1,38 @@
+{% load static %}
+<div class="w-full max-w-sm text-center flex flex-col items-center justify-center space-y-6 px-4">
+
+    <!-- 1. EN-TÊTE -->
+    <div class="space-y-1">
+        <div class="flex justify-center mb-1">
+            <svg class="w-6 h-6 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+            </svg>
+        </div>
+        <h3 class="text-[10px] uppercase tracking-[0.3em] text-gray-400 font-bold">Le Lieu</h3>
+        <p class="font-serif-wedding text-4xl text-[#1A3323] font-bold">Où nous trouver</p>
+    </div>
+
+    <!-- 2. CARTE FIXE -->
+    <div class="w-full aspect-[16/10] bg-gray-100 rounded-2xl overflow-hidden shadow-xl border border-gray-100 relative">
+        <img src="{% static 'assets/images/lusaka.png' %}"
+             alt="Plan d'accès"
+             loading="lazy"
+             class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 bg-white py-2 px-3 rounded-xl shadow-md text-left border-l-4 border-[#D4AF37]">
+            <h4 class="text-[11px] font-bold text-[#1A3323] uppercase">Le Domaine des Oliviers</h4>
+            <p class="text-[10px] text-gray-700 font-semibold">124 Rue du Château, 75000 Paris</p>
+        </div>
+    </div>
+
+    <!-- 3. BOUTON GPS DIRECT -->
+    <div class="w-full pt-1">
+        <a href="https://maps.app.goo.gl/i7KdGFb7hyZuQFTG9"
+           target="_blank"
+           class="w-full flex items-center justify-center space-x-2 py-3.5 rounded-full bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#AA771C] text-white text-xs uppercase tracking-[0.2em] font-bold active:scale-95 transition-transform">
+            <span>Ouvrir dans mon GPS</span>
+        </a>
+    </div>
+
+</div>

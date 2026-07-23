@@ -1,0 +1,132 @@
+<div id="rsvp-form-wrapper" class="hidden w-full flex justify-center transform transition-all duration-500 animate-[fadeIn_0.5s_ease-out]">
+
+    <div class="w-full max-w-sm bg-white p-6 rounded-3xl border border-gray-100 shadow-2xl space-y-6 mx-4">
+
+        <!-- En-tête du Formulaire -->
+        <div class="text-center space-y-1">
+            <h3 class="text-[10px] uppercase tracking-[0.3em] text-[#D4AF37] font-bold">Confirmation</h3>
+            <p class="font-serif-wedding text-3xl text-[#1A3323] font-bold">Formulaire RSVP</p>
+            <div class="w-12 h-[1px] bg-gray-200 mx-auto my-2"></div>
+        </div>
+
+        <!-- Formulaire Django Sécurisé -->
+        <form method="POST" action="" class="space-y-5 text-left">
+            {% csrf_token %}
+
+            <!-- 1. CHAMP : NOM & PRÉNOM -->
+            <div class="space-y-1.5">
+                <label class="text-[11px] uppercase tracking-wider text-[#1A3323] font-bold block">
+                    Votre Nom & Prénom
+                </label>
+                {{ form.full_name }}
+            </div>
+
+            <!-- 2. CHAMP RADIO : PRÉSENCE (Correction chirurgicale pour forcer l'affichage) -->
+            <div class="space-y-2">
+                <label class="text-[11px] uppercase tracking-wider text-[#1A3323] font-bold block">
+                    Serez-vous parmi nous ?
+                </label>
+
+                <!-- On force une grille Tailwind sur 2 colonnes pour afficher les ronds et textes côte à côte -->
+                <div class="grid grid-cols-2 gap-3 dynamic-django-radio">
+                    {% for radio in form.attending %}
+                        <label class="flex items-center justify-center space-x-2 p-3.5 rounded-xl bg-[#FBFBFA] border border-gray-200 cursor-pointer transition-all font-bold text-xs text-[#1A3323]">
+                            {{ radio.tag }}
+                            <span>{{ radio.choice_label }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 3. CHAMP : ACCOMPAGNANTS -->
+            <div class="space-y-1.5">
+                <label class="text-[11px] uppercase tracking-wider text-[#1A3323] font-bold block">
+                    Nombre d'accompagnants
+                </label>
+                {{ form.accompagning }}
+            </div>
+
+            <!-- 4. CHAMP : DIÈTE / ALLERGIES -->
+            <div class="space-y-1.5">
+                <label class="text-[11px] uppercase tracking-wider text-[#1A3323] font-bold block">
+                    Régime alimentaire ou Allergies
+                </label>
+                {{ form.diet }}
+            </div>
+
+            <!-- 5. BOUTON ENVOYER MA RÉPONSE DÉGRADÉ DE TA MAQUETTE -->
+            <div class="pt-2">
+                <button type="submit"
+                        class="w-full py-4 rounded-full bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#AA771C] text-black text-xs uppercase tracking-[0.2em] font-extrabold shadow-xl active:scale-95 transition-transform duration-100 cursor-pointer">
+                    Envoyer ma réponse
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- Styles spécifiques pour la gestion dynamique des boutons radios Django -->
+<style>
+    /* Supprime les listes à puces que Django essaie d'injecter de force */
+    /* 1. On force les listes Django cachées à s'effacer */
+    .dynamic-django-radio ul,
+    .dynamic-django-radio li {
+        display: contents !important;
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /*
+   2. Si Django injecte l'option vide '---------' par défaut,
+   on détecte si le texte ou la valeur est vide et on CACHE complètement le bloc
+   pour ne laisser que "Je viens" et "Je décline".
+    */
+    .dynamic-django-radio label:has(input[value=""]),
+    .dynamic-django-radio label:has(input[value="unknown"]) {
+        display: none !important;
+    }
+
+    /*
+   3. On s'assure que le conteneur parent (la grille) force
+   l'alignement propre sur deux colonnes de taille égale 50/50.
+    */
+    .dynamic-django-radio {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.75rem !important;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    /* =================================================== */
+    /* EFFETS DE COULEUR AU CLIC (VERT SI VIENS / ROUGE SI DÉCLINE) */
+    /* =================================================== */
+
+    /* 1. Quand "Je viens" est coché -> Bordure et fond Vert Sapin doux */
+    .dynamic-django-radio label:has(input[value="Je viens"]:checked) {
+        border-color: #19A84D !important;
+        background-color: rgba(26, 51, 35, 0.06) !important;
+        color: #19A84D !important;
+    }
+
+    /* 2. Quand "Je décline" est coché -> Bordure et fond Rouge/Rose doux */
+    .dynamic-django-radio label:has(input[value="Je décline"]:checked) {
+        border-color: #DC2626 !important;
+        background-color: #FEF2F2 !important;
+        color: #DC2626 !important;
+    }
+
+    /* 3. Changement dynamique de la couleur du petit rond (accent-color) au clic */
+    .dynamic-django-radio label:has(input[value="Je décline"]:checked) input[type="radio"] {
+        accent-color: #DC2626 !important;
+    }
+    .dynamic-django-radio label:has(input[value="Je viens"]:checked) input[type="radio"] {
+        accent-color: #1A3323 !important;
+    }
+
+</style>

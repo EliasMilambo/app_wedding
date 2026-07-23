@@ -1,0 +1,34 @@
+{% load static %}
+<div class="w-full max-w-sm text-center flex flex-col items-center justify-center space-y-6">
+
+    <!-- 1. PHOTO DE FIN AGRANDIE AVEC LAZY-LOADING ET EFFET SQUELETTE FLOU -->
+    <!--
+      - bg-gray-200 et animate-pulse simulent un fond gris qui s'estompe dès que l'image apparaît.
+      - loading="lazy" indique au navigateur de ne charger l'image qu'au moment du scroll.
+    -->
+    <div class="relative w-56 h-72 bg-white p-4 shadow-xl border border-gray-100 rounded-sm transform -rotate-1 bg-gray-200 animate-pulse">
+        <div class="w-full h-54 overflow-hidden bg-gray-300">
+            <!--
+              L'attribut loading="lazy" change tout : l'image ne bloque plus le chargement initial.
+              J'ai aussi réduit la qualité demandée à Unsplash (&w=400) pour qu'elle pèse 3x moins lourd.
+            -->
+            <img src="{% static 'assets/images/Tony_Gloria_lite_2.png'%}"
+                 alt="Tony et Gloria"
+                 loading="lazy"
+                 class="w-full h-full object-cover object-center opacity-0 transition-opacity duration-500"
+                 onload="this.parentElement.parentElement.classList.remove('animate-pulse'); this.classList.remove('opacity-0')">
+        </div>
+        <div class="pt-3">
+            <p class="font-serif-wedding text-xl text-[#1A3323] font-bold">Avec tout notre amour</p>
+        </div>
+    </div>
+
+    <!-- 2. SIGNATURE VISUELLE FIXE (Élimination complète des scripts de frappe lourds) -->
+    <div class="space-y-2">
+        <h3 class="font-serif-wedding text-4xl text-[#1A3323] font-bold">Tony & Gloria</h3>
+        <div class="w-12 h-[1.5px] bg-[#D4AF37] mx-auto"></div>
+        <p class="font-sans-wedding text-xs text-[#1A3323] uppercase tracking-[0.15em] font-bold pt-2">
+            Hâte de vous voir à nos côtés.
+        </p>
+    </div>
+</div>

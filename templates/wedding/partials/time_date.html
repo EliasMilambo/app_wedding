@@ -1,0 +1,47 @@
+<!--
+  Rupture Visuelle Réinstallée : Fond Vert Sapin profond avec débordement plein écran (-mx-6).
+  Zéro calcul JavaScript en tâche de fond pour garantir 100% de fluidité.
+-->
+<div class="w-screen -mx-6 px-6 py-12 bg-[#1A3323] text-center flex flex-col items-center justify-center space-y-8 shadow-inner relative overflow-hidden">
+
+    <!-- Micro-poussières dorées en CSS pur pour l'aspect haut de gamme -->
+    <div class="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#E5C158_1px,transparent_1px)] [background-size:16px_16px]"></div>
+
+    <!-- 1. EN-TÊTE DE LA SECTION (Or Éclatant sur fond Sombre) -->
+    <div class="space-y-2 relative z-10">
+        <div class="flex justify-center mb-1">
+            <svg class="w-6 h-6 text-[#E5C158]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="9" cy="14" r="5" />
+                <circle cx="15" cy="10" r="5" />
+            </svg>
+        </div>
+        <h3 class="text-[10px] uppercase tracking-[0.4em] text-[#E5C158]/80 font-bold">Le Grand Rendez-vous</h3>
+        <p class="font-serif-wedding text-4xl text-white font-bold">Date & Heure</p>
+    </div>
+
+    <!-- 2. LE BLOC DE LA DATE DE TA MAQUETTE DE RÉFÉRENCE -->
+    <div class="border-y border-[#E5C158]/30 py-6 w-4/5 my-2 flex justify-between items-center px-4 relative z-10 bg-black/10 rounded-sm">
+        <div class="text-center">
+            <p class="text-xs uppercase tracking-widest text-gray-300 font-bold">Dimanche</p>
+        </div>
+        <div class="border-x border-[#E5C158]/30 px-6 text-center">
+            <p class="font-serif-wedding text-6xl text-[#E5C158] font-bold drop-shadow-md">23</p>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-white font-extrabold">Août</p>
+        </div>
+        <div class="text-center">
+            <p class="text-xs uppercase tracking-widest text-gray-300 font-bold">À 15h30</p>
+        </div>
+    </div>
+
+    <!-- 3. BOUTON ACTION "RÉSERVER LA DATE" EN HARMONIE OR/VERT -->
+    <div class="w-full max-w-xs pt-2 relative z-10">
+        <a href="https://calendar.google.com/"
+           target="_blank"
+           class="w-full inline-flex items-center justify-center space-x-2 border-2 border-[#E5C158] text-[#E5C158] bg-white/5 backdrop-blur-xs px-6 py-3.5 rounded-full text-xs uppercase tracking-widest font-bold active:scale-95 transition-all duration-150">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+            </svg>
+            <span>Réserver la date</span>
+        </a>
+    </div>
+</div>

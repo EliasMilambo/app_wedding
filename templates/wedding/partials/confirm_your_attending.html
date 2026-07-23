@@ -1,0 +1,61 @@
+<div class="w-full max-w-sm text-center flex flex-col items-center justify-center space-y-6 px-4">
+
+    <!-- 1. EN-TÊTE -->
+    <div class="space-y-1">
+        <div class="flex justify-center mb-1">
+            <svg class="w-6 h-6 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+            </svg>
+        </div>
+        <h3 class="text-[10px] uppercase tracking-[0.3em] text-gray-500 font-bold">Votre Présence</h3>
+        <p class="font-serif-wedding text-4xl text-[#1A3323] font-bold">Réponse Souhaitée</p>
+    </div>
+
+    <!-- 2. BLOC DE TEXTE LISIBLE SANS EFFET FLOUTÉ -->
+    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xl w-full space-y-5">
+        <p class="text-sm text-[#1A3323] leading-relaxed font-semibold">
+            Partager ce moment unique à nos côtés serait le plus beau des cadeaux. Afin de nous aider à organiser au mieux les festivités, merci de valider votre présence en remplissant notre formulaire.
+        </p>
+
+        <!-- Date limite contrastée -->
+        <div class="inline-block bg-[#1A3323] px-5 py-2 rounded-full shadow-md">
+            <p class="text-xs uppercase tracking-widest text-white font-bold">
+                ⏳ Avant le <span class="text-[#E5C158] font-extrabold">23 Août</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- 3. BOUTON RSVP AVEC PULSATION LÉGÈRE ET TEXTE AJUSTÉ MOBILE -->
+    <div class="w-full pt-2">
+    <button onclick="toggleRsvpForm()"
+            class="w-full flex items-center justify-center space-x-2 py-4 rounded-full bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#AA771C] text-black text-xs uppercase tracking-[0.2em] font-extrabold shadow-xl animate-[pulse_2s_infinite] active:scale-95 transition-transform duration-200 cursor-pointer">
+
+        <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+        </svg>
+
+        <span>Tap pour confirmer ma présence</span>
+    </button>
+</div>
+
+</div>
+<script>
+    function toggleRsvpForm() {
+        // Cible le grand conteneur caché
+        const formWrapper = document.getElementById('rsvp-form-wrapper');
+
+        if (formWrapper) {
+            // Retire la classe 'hidden' pour afficher le formulaire
+            formWrapper.classList.remove('hidden');
+
+            // Laisse un micro-délai de 50ms pour que le navigateur prenne en compte l'affichage
+            setTimeout(() => {
+                formWrapper.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 50);
+        }
+    }
+</script>
+

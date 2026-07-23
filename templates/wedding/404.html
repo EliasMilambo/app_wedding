@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Page Introuvable - Mariage Tony & Gloria</title>
+
+    <!-- Tailwind CSS pour un rendu instantané -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Polices de luxe du projet -->
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <style>
+        .font-serif-wedding { font-family: 'Playfair Display', serif; }
+        .font-sans-wedding { font-family: 'Montserrat', sans-serif; }
+        body { background-color: #FBFBFA; }
+    </style>
+</head>
+<body class="font-sans-wedding min-h-screen flex items-center justify-center p-6 text-center">
+
+    <!-- CONTENEUR DU MESSAGE D'ERREUR CHIC -->
+    <div class="w-full max-w-sm bg-white p-8 rounded-3xl border border-gray-100 shadow-2xl space-y-6 relative overflow-hidden">
+
+        <!-- Paillettes dorées en arrière-plan -->
+        <div class="absolute inset-0 opacity-5 pointer-events-none bg-[radial-gradient(#1A3323_1px,transparent_1px)] [background-size:16px_16px]"></div>
+
+        <!-- Visuel 404 avec alliances ou anneaux brisés poétiquement -->
+        <div class="relative z-10 flex justify-center text-[#D4AF37] animate-pulse">
+            <svg class="w-20 h-20" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+                <!-- Deux cercles entrelacés simulant l'erreur ou la recherche -->
+                <circle cx="9" cy="12" r="4" />
+                <circle cx="15" cy="12" r="4" stroke-dasharray="3 3" />
+            </svg>
+        </div>
+
+        <!-- Textes Principaux -->
+        <div class="space-y-2 relative z-10">
+            <h1 class="font-serif-wedding text-6xl font-bold text-[#1A3323] tracking-wide">404</h1>
+            <h2 class="font-serif-wedding text-2xl font-bold text-[#1A3323]">Oups... Cette page a dit Non !</h2>
+            <div class="w-12 h-[1.5px] bg-[#D4AF37] mx-auto my-3"></div>
+            <p class="text-xs text-gray-600 font-semibold px-4 leading-relaxed">
+                Le chemin que vous tentez de suivre n'existe pas ou l'invitation a été déplacée.
+            </p>
+        </div>
+
+        <!-- Bouton de Retour de Luxe -->
+        <div class="pt-4 relative z-10">
+            <!--
+              L'utilisation du slash '/' ramène automatiquement l'invité à la racine de ton site,
+              c'est-à-dire vers ta page index.html (l'enveloppe).
+            -->
+            <a href="/"
+               class="block w-full py-4 rounded-full bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#AA771C] text-black text-xs uppercase tracking-[0.2em] font-extrabold shadow-xl active:scale-95 transition-transform duration-100 text-center">
+                Retourner à l'invitation
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

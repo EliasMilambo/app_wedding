@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de Bord - Mariage Tony & Gloria{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-[#FBFBFA] pb-12">
+    
+    <!-- 1. BARRE DE NAVIGATION DU DASHBOARD -->
+    <nav class="bg-[#1A3323] text-white px-6 py-4 shadow-md flex justify-between items-center sticky top-0 z-50">
+        <div class="space-y-0.5">
+            <span class="text-[9px] uppercase tracking-[0.3em] text-[#E5C158] font-bold">Admin Panel</span>
+            <h1 class="font-serif-wedding text-2xl font-bold">Tony & Gloria</h1>
+        </div>
+        <!-- Bouton de déconnexion Django -->
+        <a href="{% url 'wedding:logout' %}" class="text-xs uppercase tracking-wider font-bold border border-white/20 px-3 py-1.5 rounded-lg bg-white/5 active:scale-95 transition-transform">
+            Quitter
+        </a>
+    </nav>
+
+    <div class="p-4 space-y-6 max-w-4xl mx-auto">
+
+        <!-- =================================================== -->
+        <!-- 2. LES CARTES DE STATISTIQUES (KPIs)                 -->
+        <!-- =================================================== -->
+        <div class="grid grid-cols-3 gap-3">
+            
+            <!-- Carte : Présents -->
+            <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-md text-center space-y-1">
+                <span class="text-[9px] uppercase tracking-wider text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-full">Présents</span>
+                <!-- Backend : Passe la variable du nombre de présents (ex: presents_count) -->
+                <p class="font-sans-wedding text-2xl font-extrabold text-[#1A3323] pt-1">
+                    {{ presents_count|default:"0" }}
+                </p>
+                <p class="text-[8px] text-gray-400 font-bold uppercase">Invités</p>
+            </div>
+
+            <!-- Carte : Déclinés -->
+            <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-md text-center space-y-1">
+                <span class="text-[9px] uppercase tracking-wider text-red-600 font-bold bg-red-50 px-2 py-0.5 rounded-full">Absents</span>
+                <!-- Backend : Passe la variable du nombre d'absents (ex: declines_count) -->
+                <p class="font-sans-wedding text-2xl font-extrabold text-gray-700 pt-1">
+                    {{ declines_count|default:"0" }}
+                </p>
+                <p class="text-[8px] text-gray-400 font-bold uppercase">Déclinés</p>
+            </div>
+
+            <!-- Carte : Total Général (Invités + Accompagnants) -->
+            <div class="bg-white p-4 rounded-2xl border border-[#D4AF37]/30 shadow-lg text-center space-y-1 ring-2 ring-[#D4AF37]/5">
+                <span class="text-[9px] uppercase tracking-wider text-[#1A3323] font-bold bg-[#E5C158]/20 px-2 py-0.5 rounded-full text-[#1A3323]">Total</span>
+                <!-- Backend : Somme totale des présents + leurs accompagnants (ex: total_seats) -->
+                <p class="font-sans-wedding text-2xl font-extrabold text-[#D4AF37] pt-1">
+                    {{ total_seats|default:"0" }}
+                </p>
+                <p class="text-[8px] text-gray-400 font-bold uppercase">Chaises</p>
+            </div>
+
+        </div>
+
+        <hr class="border-gray-200/60 my-2">
+
+        <!-- =================================================== -->
+        <!-- 3. LISTE DES INVITÉS (RETOUR DE LA BASE DE DONNÉES)  -->
+        <!-- =================================================== -->
+        <div class="space-y-3">
+            <div class="flex justify-between items-center px-1">
+                <h2 class="text-xs uppercase tracking-[0.2em] text-[#1A3323] font-bold">Liste des Réponses</h2>
+                <span class="text-[10px] text-gray-400 font-semibold">{{ personnels.count }} inscription(s)</span>
+            </div>
+
+            <!-- Boucle Django sur ton modèle Personnel -->
+            <div class="space-y-3">
+                {% for invite in personnels %}
+                    <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex justify-between items-center">
+                        
+                        <!-- Infos Invité -->
+                        <div class="space-y-1 max-w-[65%]">
+                            <h3 class="text-sm font-bold text-[#1A3323] truncate">{{ invite.full_name }}</h3>
+                            <div class="flex items-center space-x-2 text-[10px] text-gray-500 font-medium">
+                                <span class="bg-gray-100 px-2 py-0.5 rounded-md font-bold">{{ invite.accompagning }}</span>
+                                {% if invite.diet %}
+                                    <span class="text-amber-600 truncate max-w-[100px]">⚠️ {{ invite.diet }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Statut Badge & QR Code -->
+                        <div class="flex flex-col items-end space-y-2">
+                            <!-- Badge dynamique en fonction du choix de ton modèle -->
+                            {% if invite.attending == "Je viens" %}
+                                <span class="text-[9px] uppercase tracking-wider font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                                    Présent
+                                </span>
+                            {% else %}
+                                <span class="text-[9px] uppercase tracking-wider font-extrabold text-red-600 bg-red-50 border border-red-100 px-2.5 py-1 rounded-full">
+                                    Absent
+                                </span>
+                            {% endif %}
+
+                            <!-- Lien pour afficher le QR Code si présent dans le modèle -->
+                            {% if invite.qr_code %}
+                                <a href="{{ invite.qr_code.url }}" target="_blank" class="inline-flex items-center space-x-1 text-[9px] text-[#D4AF37] font-bold uppercase tracking-wider">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5zM13.5 14.625c0-.621.504-1.125 1.125-1.125h1.5c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.625 16.5h1.5a1.125 1.125 0 0 1 1.125 1.125v1.5a1.125 1.125 0 0 1-1.125 1.125h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a1.125 1.125 0 0 1 1.125-1.125z" />
+                                    </svg>
+                                    <span>Voir QR</span>
+                                </a>
+                            {% endif %}
+                        </div>
+
+                    </div>
+                {% empty %}
+                    <!-- Message si la base de données est vide -->
+                    <div class="bg-white p-8 rounded-2xl border border-dashed border-gray-200 text-center">
+                        <p class="text-xs text-gray-400 font-semibold uppercase tracking-wider">Aucune réponse pour le moment</p>
+                    </div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

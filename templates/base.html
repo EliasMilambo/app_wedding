@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{% block title %}Invitation de Mariage{% endblock %}</title>
+    <link rel="shortcut icon" href="{% static 'assets/images/Tony_Gloria_lite_11.png' %}" type="image/x-icon">
+    <meta name="author" content="Elias Milambo (Mr. Emned)">
+
+    <!-- Meta tags pour un partage WhatsApp élégant (Open Graph) -->
+    <meta property="og:title" content="Mariage de Tony & Gloria">
+    <meta property="og:description" content="Vous êtes chaleureusement invités à célébrer notre union. Cliquez pour ouvrir l'invitation.">
+
+    <!-- L'unique URL qui pointe directement vers ta photo en production -->
+    <meta property="og:image" content="https://tony-gloria.emned.com">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="300">
+    <meta property="og:image:height" content="300">
+
+    <meta property="og:type" content="website">
+    <!-- Tailwind CSS pour un design rapide et moderne -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Google Fonts : Great Vibes (Manuscrit chic) et Montserrat (Texte lisible) -->
+<!--    <link rel="preconnect" href="https://googleapis.com">-->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- AOS CSS (Animate On Scroll) pour les animations au défilement -->
+    <link rel="stylesheet" href="https://unpkg.com" />
+
+    <!-- Styles globaux personnalisés (Charte graphique Botanique & Or) -->
+    <style>
+        .font-serif-wedding {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-sans-wedding {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Style de fond texturé blanc cassé/crème */
+        body {
+            background-color: #FBFBFA;
+            color: #0A140E; /* Un vert/noir encore plus foncé et contrasté */
+            font-weight: 500; /* Force l'ensemble du site à être plus épais par défaut */
+
+        }
+        /* Verrouiller le scroll vertical uniquement pendant l'enveloppe */
+        .no-scroll {
+            overflow: hidden;
+            height: 100vh;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="font-sans-wedding no-scroll">
+    {% include "wedding/partials/messages_alert.html" %}
+    <!-- Contenu principal injecté par Django -->
+    {% block content %}
+    {% endblock %}
+
+    <!-- AOS JS (Animate On Scroll) -->
+    <script src="https://unpkg.com"></script>
+    <script>
+        // Initialisation globale des animations au scroll
+        AOS.init({
+            duration: 1000, // Durée de l'animation en millisecondes
+            once: true,     // L'animation ne se déclenche qu'une seule fois
+            offset: 120,    // Déclenchement de l'animation (en px) avant l'apparition
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

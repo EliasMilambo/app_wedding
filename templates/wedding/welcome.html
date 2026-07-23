@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Notre Mariage - Tony & Gloria{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Permet le défilement vertical une fois sur cette page */
+    body {
+        overflow-y: auto !important;
+        height: auto !important;
+    }
+    
+    /* Conteneur pour le canvas d'animation en arrière-plan */
+    #wedding-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none; /* Laisse l'utilisateur scroller à travers le canvas */
+    }
+
+    /* Style de section plein écran optimisé pour mobile */
+    .mobile-section {
+        min-h: 100vh;
+        width: 100%;
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2.5rem 1.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Canvas pour l'animation des feuilles/fleurs qui tombent en arrière-plan -->
+<canvas id="wedding-canvas"></canvas>
+
+<!-- =================================================== -->
+<!-- CHARGEMENT DE TOUTES LES SECTIONS PARTIELLES DIANGO -->
+<!-- =================================================== -->
+
+<section class="mobile-section">
+    {% include "wedding/partials/marry.html" %}
+</section>
+
+<section class="mobile-section border-t border-dashed border-gray-200/50">
+    {% include "wedding/partials/time_date.html" %}
+</section>
+
+<section class="mobile-section border-t border-dashed border-gray-200/50">
+    {% include "wedding/partials/schedule_event.html" %}
+</section>
+
+<section class="mobile-section border-t border-dashed border-gray-200/50">
+    {% include "wedding/partials/location.html" %}
+</section>
+
+<section class="mobile-section border-t border-dashed border-gray-200/50">
+    {% include "wedding/partials/dress_code.html" %}
+</section>
+
+<section class="mobile-section border-t border-dashed border-gray-200/50">
+    {% include "wedding/partials/confirm_your_attending.html" %}
+</section>
+
+<div class="w-full flex justify-center">
+    {% include "wedding/partials/rsvp_form.html" %}
+</div>
+
+<section class="mobile-section border-t border-dashed border-gray-200/50">
+    {% include "wedding/partials/hope_to_see_you.html" %}
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // 1. Libérer proprement le défilement sur le body au chargement de la page
+    document.body.classList.remove('no-scroll');
+
+    // 2. SCRIPT LÉGER HTML5 CANVAS : Chute de pétales de fleurs et feuilles vertes
+    const canvas = document.getElementById('wedding-canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Redimensionnement automatique du canvas
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Configuration des particules
+    const maxParticles = 25; // Nombre limité pour garder d'excellentes performances mobiles
+    const particles = [];
+    
+    // Couleurs inspirées de ta charte graphique (Vert sapin doux, Or rose, Blanc floral)
+    const colors = ['rgba(26, 51, 35, 0.15)', 'rgba(212, 175, 55, 0.2)', 'rgba(255, 240, 245, 0.4)'];
+
+    class Particle {
+        constructor() {
+            this.reset();
+        }
+        reset() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * -canvas.height;
+            this.size = Math.random() * 6 + 4;
+            this.speedY = Math.random() * 1 + 0.5;
+            this.speedX = Math.random() * 0.6 - 0.3;
+            this.color = colors[Math.floor(Math.random() * colors.length)];
+            this.rotation = Math.random() * 360;
+            this.rotationSpeed = Math.random() * 1 - 0.5;
+        }
+        update() {
+            this.y += this.speedY;
+            this.x += this.speedX;
+            this.rotation += this.rotationSpeed;
+            if (this.y > canvas.height) {
+                this.reset();
+            }
+        }
+        draw() {
+            ctx.save();
+            ctx.translate(this.x, this.y);
+            ctx.rotate(this.rotation * Math.PI / 180);
+            ctx.fillStyle = this.color;
+            
+            // Dessin d'une forme de pétale/feuille stylisée et organique
+            ctx.beginPath();
+            ctx.ellipse(0, 0, this.size, this.size / 2, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.restore();
+        }
+    }
+
+    // Initialisation
+    for (let i = 0; i < maxParticles; i++) {
+        particles.push(new Particle());
+    }
+
+    // Boucle d'animation fluide à 60fps
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            p.update();
+            p.draw();
+        });
+        requestAnimationFrame(animate);
+    }
+    animate();
+</script>
+{% endblock %}
